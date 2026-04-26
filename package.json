@@ -1,0 +1,28 @@
+{
+  "name": "signalk-smhi-weather-provider",
+  "version": "1.0.0",
+  "description": "Signal K weather provider plugin for SMHI forecasts, observations and warnings",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/peterall/signalk-smhi-weather-provider.git"
+  },
+  "bugs": {
+    "url": "https://github.com/peterall/signalk-smhi-weather-provider/issues"
+  },
+  "homepage": "https://github.com/peterall/signalk-smhi-weather-provider#readme",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "signalk-node-server-plugin",
+    "signalk",
+    "weather",
+    "smhi"
+  ],
+  "author": "Peter Allwin",
+  "license": "MIT",
+  "dependencies": {
+    "@turf/boolean-point-in-polygon": "^7.2.0"
+  }
+}
