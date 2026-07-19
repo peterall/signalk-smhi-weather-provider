@@ -13,6 +13,7 @@ const {
   forecastCounts,
   getPointForecastOrEmpty
 } = require('../lib/provider');
+const { SmhiClient } = require('../lib/smhi-client');
 
 test('normalizes SMHI snow1g point forecast values', () => {
   const item = forecastTimeSeriesToWeatherData({
@@ -207,6 +208,33 @@ test('returns empty forecasts when SMHI has no data for the point', async () => 
   );
 
   assert.deepEqual(forecasts, { timeSeries: [] });
+});
+
+test('client limits forecast coordinates to five decimals', async () => {
+  let requestedUrl;
+  const client = new SmhiClient(
+    {
+      requestTimeoutMs: 1000,
+      forecastCacheTtlSeconds: 60
+    },
+    async (url) => {
+      requestedUrl = String(url);
+      return {
+        ok: true,
+        json: async () => ({ timeSeries: [] })
+      };
+    }
+  );
+
+  await client.getPointForecast(
+    {
+      latitude: 59.227446799999996,
+      longitude: 18.6673811
+    },
+    48
+  );
+
+  assert.match(requestedUrl, /\/lon\/18\.66738\/lat\/59\.22745\/data\.json/);
 });
 
 function observationPayload(parameter, stations) {
